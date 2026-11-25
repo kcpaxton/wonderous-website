@@ -229,51 +229,31 @@ export interface Character {
   artwork?: (number | null) | Media;
   description: string;
   /**
+   * Powers and abilities this character can grant to the player.
+   */
+  powerUps?:
+    | {
+        /**
+         * Name of this power-up
+         */
+        title: string;
+        /**
+         * Icon for this power-up
+         */
+        icon: number | Media;
+        /**
+         * Short description of this power-up
+         */
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Lower numbers appear first
    */
   order?: number | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "home".
- */
-export interface Home {
-  /**
-   * Sections displayed below the characters. Drag entries to change their order.
-   */
-  featureSections?:
-    | {
-        title: string;
-        text: {
-          root: {
-            type: string;
-            children: {
-              type: any;
-              version: number;
-              [k: string]: unknown;
-            }[];
-            direction: ('ltr' | 'rtl') | null;
-            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-            indent: number;
-            version: number;
-          };
-          [k: string]: unknown;
-        };
-        /**
-         * Upload an image or video to display beside this text.
-         */
-        media: number | Media;
-        /**
-         * Choose which side of the section displays the image or video.
-         */
-        mediaPosition: 'left' | 'center' | 'right';
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -425,24 +405,15 @@ export interface CharactersSelect<T extends boolean = true> {
   image?: T;
   artwork?: T;
   description?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "home_select".
- */
-export interface HomeSelect<T extends boolean = true> {
-  featureSections?:
+  powerUps?:
     | T
     | {
         title?: T;
-        text?: T;
-        media?: T;
-        mediaPosition?: T;
+        icon?: T;
+        description?: T;
         id?: T;
       };
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -485,6 +456,96 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: number;
+  /**
+   * Sections displayed below the characters. Drag entries to change their order.
+   */
+  featureSections?:
+    | {
+        title: string;
+        text: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        };
+        /**
+         * Upload an image or video to display beside this text.
+         */
+        media: number | Media;
+        /**
+         * Choose which side of the section displays the image or video.
+         */
+        mediaPosition: 'left' | 'center' | 'center-text-top' | 'right';
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Featured callout section for the blog. Displayed after feature sections.
+   */
+  blogCallout?: {
+    enabled?: boolean | null;
+    title?: string | null;
+    description?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    ctaText?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  featureSections?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        media?: T;
+        mediaPosition?: T;
+        id?: T;
+      };
+  blogCallout?:
+    | T
+    | {
+        enabled?: T;
+        title?: T;
+        description?: T;
+        ctaText?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
