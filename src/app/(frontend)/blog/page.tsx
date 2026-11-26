@@ -18,12 +18,10 @@ export default async function BlogPage() {
 
   return (
     <div className="blog-page">
-      <header className="blog-hero">
-        <span className="blog-eyebrow">News from the storybook</span>
-        <h1>Behind the magic</h1>
-        <p>
-          Development updates, character stories, and a closer look at the world beyond the
-          page.
+      <header className="blog-hero-container">
+        <h1 className="blog-title">The Wonderous Storybook</h1>
+        <p className="blog-subtitle">
+          Developer Blog
         </p>
       </header>
 
