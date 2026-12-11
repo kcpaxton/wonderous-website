@@ -19,18 +19,15 @@ export default async function BlogPage() {
   return (
     <div className="blog-page">
       <header className="blog-hero-container">
-        <h1 className="blog-title">The Wonderous Storybook</h1>
-        <p className="blog-subtitle">
-          Developer Blog
-        </p>
+        <h1 className="blog-title">Developer Blog</h1>
       </header>
 
       <main className="blog-listing">
         {docs.length === 0 ? (
           <div className="blog-empty">
             <span aria-hidden="true">✦</span>
-            <h2>The next chapter is still being written</h2>
-            <p>Check back soon for news from the Wonderous Storybook.</p>
+            <h2>Nothing here yet!</h2>
+            <p>Check back soon for updates on the Wonderous Storybook.</p>
           </div>
         ) : (
           <div className="post-grid">
